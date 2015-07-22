@@ -1,14 +1,14 @@
 %{!?python_sitelib: %define python_sitelib %(%{__python} -c "from distutils.sysconfig import get_python_lib; print get_python_lib()")}
 
 Name:           python-chardet
-Version:        2.0.1
-Release:        7%{?dist}
+Version:        2.2.1
+Release:        1%{?dist}
 Summary:        Character encoding auto-detection in Python
 
 Group:          Development/Languages
 License:        LGPLv2
 URL:            http://chardet.feedparser.org
-Source0:        http://chardet.feedparser.org/download/python2-chardet-%{version}.tgz
+Source0:        https://pypi.python.org/packages/source/c/chardet/chardet-2.2.1.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildArch:      noarch
@@ -19,7 +19,8 @@ Character encoding auto-detection in Python. As
 smart as your browser. Open source.
 
 %prep
-%setup -q -n python2-chardet-%{version}
+%setup -q -n chardet-%{version}
+sed -ie '1d' chardet/chardetect.py
 
 
 
@@ -31,7 +32,6 @@ smart as your browser. Open source.
 %install
 rm -rf $RPM_BUILD_ROOT
 %{__python} setup.py install -O1 --skip-build --root $RPM_BUILD_ROOT
-chmod -x COPYING
  
 %clean
 rm -rf $RPM_BUILD_ROOT
@@ -39,12 +39,17 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(-,root,root,-)
-%doc COPYING
+%doc LICENSE README.rst
 # For noarch packages: sitelib
 %{python_sitelib}/*
+%{_bindir}/chardetect
 
 
 %changelog
+* Mon Jun 01 2015 Matej Stuchlik <mstuchli@redhat.com> - 2.2.1-1
+- Update to 2.2.1
+Resolves: rhbz#1233113
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.0.1-7
 - Mass rebuild 2013-12-27
 
